@@ -19,6 +19,11 @@
       "Masoudi\\SMS\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Masoudi\\SMS\\Tests\\": "tests/"
+    }
+  },
   "require-dev": {
     "orchestra/testbench": "^9.0"
   },
