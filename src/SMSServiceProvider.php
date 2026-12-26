@@ -3,6 +3,7 @@
 namespace Masoudi\SMS;
 
 use Illuminate\Support\ServiceProvider;
+use Masoudi\SMS\Drivers\FarazSms;
 use Masoudi\SMS\Drivers\Kavenegar;
 
 class SMSServiceProvider extends ServiceProvider
@@ -10,6 +11,7 @@ class SMSServiceProvider extends ServiceProvider
 
     protected array $drivers = [
         "kavenegar" => Kavenegar::class,
+        "farazsms" => FarazSms::class,
     ];
 
     public function register(): void

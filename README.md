@@ -55,6 +55,56 @@ use Masoudi\SMS\Drivers\Kavenegar;
  SMS::driver()->lookup('09123456789', 'verify', ['%token' => '1234']);
 ```
 
+### فراز اس ام اس (Faraz SMS)
+
+مستندات رسمی: [https://docs.farazsms.com](https://docs.farazsms.com)  
+وب‌سایت: [https://farazsms.com](https://farazsms.com)
+
+درایور پیشفرض را روی `farazsms` بگذارید و کلید API به‌همراه شماره خط را در کانفیگ وارد کنید:
+
+```php
+// sms.php
+[
+    "default" => "farazsms",
+    "farazsms" => [
+        "api_key" => env("FARAZSMS_API_KEY"),
+        "line_number" => env("FARAZSMS_LINE_NUMBER"),
+        "base_url" => "https://api.farazsms.com",
+        "number_format" => "english",
+    ],
+]
+```
+
+ارسال پیامک ساده:
+
+```php
+use Masoudi\SMS\Facade\SMS;
+use Masoudi\SMS\Drivers\FarazSms;
+
+SMS::driver(function (FarazSms $farazSms) {
+    $farazSms->send('09120000000', 'متن پیام شما');
+});
+```
+
+ارسال پیامک پترن / OTP:
+
+```php
+use Masoudi\SMS\Facade\SMS;
+use Masoudi\SMS\Drivers\FarazSms;
+
+SMS::driver(function (FarazSms $farazSms) {
+    $farazSms->lookup('09120000000', 'pattern_code', ['var1' => '1234']);
+});
+```
+
+یا به‌صورت مستقیم:
+
+```php
+use Masoudi\SMS\Facade\SMS;
+
+SMS::driver(null, 'farazsms')->pattern('09120000000', 'pattern_code', ['var1' => '1234']);
+```
+
 ### ایجاد درایور جدید
 شما میتوانید اختصاصی خودتان را بنویسید، برای ایجاد داریور جدید ابتدا کلاس جدیدی ایجاد کنید و آن را از `BaseSmsDriver` گسترش دهید
 
